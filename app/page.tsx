@@ -8,8 +8,7 @@ async function getBlogs() {
       apiKey: process.env.CONTENTSTACK_API_KEY,
       deliveryToken: process.env.CONTENTSTACK_DELIVERY_TOKEN,
       environment: process.env.CONTENTSTACK_ENVIRONMENT,
-      region: process.env.CONTENTSTACK_REGION,
-      StackRegion: Stack.region
+      region: process.env.CONTENTSTACK_REGION
     });
     const Query = Stack.ContentType("blog").Query();
     const data = await Query.includeReference(["author"]).toJSON().find();
